@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi SDN 39 Pontianak Utara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blue_primary: '#1e3a8a', /* Blue 900 */
+                        blue_secondary: '#2563eb', /* Blue 600 */
+                        yellow_accent: '#facc15', /* Yellow 400 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-blue_primary text-white shadow-md sticky top-0 z-50" id="navbar-container">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigate('public')">
+                    <i class="fas fa-school text-2xl text-yellow_accent"></i>
+                    <span class="font-bold text-xl tracking-wider hidden sm:block">SDN 39 Pontianak Utara</span>
+                    <span class="font-bold text-xl sm:hidden">SDN 39 PTK</span>
+                </div>
+                
+                <!-- Nav Links Public -->
+                <div id="nav-links" class="hidden md:flex space-x-6">
+                    <a href="#profil" class="hover:text-yellow_accent transition">Profil</a>
+                    <a href="#fasilitas" class="hover:text-yellow_accent transition">Fasilitas</a>
+                    <a href="#mading" class="hover:text-yellow_accent transition">Mading</a>
+                    <a href="#kegiatan" class="hover:text-yellow_accent transition">Kegiatan</a>
+                </div>
+
+                <!-- Action / Login Button -->
+                <div id="nav-actions">
+                    <button onclick="navigate('login')" class="bg-yellow_accent text-blue_primary px-5 py-2 rounded font-bold hover:bg-yellow-300 transition shadow-sm">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login SIAKAD
+                    </button>
+                </div>
+                
+                <!-- User Profile Menu (After Login) -->
+                <div id="nav-user" class="hidden items-center space-x-4">
+                    <span id="user-greeting" class="font-semibold text-sm"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded text-sm font-bold transition">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-container" class="min-h-screen">
+
+        <!-- ========================================== -->
+        <!-- VIEW: PUBLIC HOMEPAGE -->
+        <!-- ========================================== -->
+        <div id="view-public" class="block">
+            <!-- Hero Section -->
+            <header class="py-24 border-b border-gray-200 relative bg-cover bg-center" style="background-image: linear-gradient(rgba(30, 58, 138, 0.75), rgba(30, 58, 138, 0.85)), url('images (1).jfif');">
+                <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 drop-shadow-md">Membentuk Generasi Cerdas & Berkarakter</h1>
+                    <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto drop-shadow">Selamat datang di portal resmi SDN 39 Pontianak Utara. Kami berkomitmen memberikan pendidikan terbaik dengan fasilitas modern dan tenaga pendidik profesional.</p>
+                    <button onclick="document.getElementById('profil').scrollIntoView({behavior: 'smooth'})" class="bg-yellow_accent text-blue_primary px-8 py-3 rounded shadow-md font-bold hover:bg-yellow-300 transition mr-2">
+                        Profil Sekolah
+                    </button>
+                    <button onclick="navigate('login')" class="bg-white text-blue_secondary border border-transparent px-8 py-3 rounded shadow-sm font-semibold hover:bg-gray-100 transition mt-4 sm:mt-0">
+                        Masuk SIAKAD
+                    </button>
+                </div>
+            </header>
+
+            <!-- Profil Sekolah -->
+            <section id="profil" class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/2">
+                            <img src="images (1).jfif" alt="Gedung SDN 39" class="rounded shadow-lg w-full object-cover">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Sejarah & Profil Sekolah</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                SDN 39 Pontianak Utara didirikan dengan visi untuk mencetak siswa-siswi berprestasi, berakhlak mulia, dan siap menghadapi tantangan masa depan. Dengan kurikulum yang terus diperbarui dan tenaga pengajar yang berkompeten.
+                            </p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> Akreditasi A (Sangat Baik)</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> Kurikulum Merdeka Belajar</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i> Lingkungan Asri dan Aman</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fasilitas -->
+            <section id="fasilitas" class="py-16 bg-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Fasilitas Pembelajaran</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded shadow-sm text-center border border-gray-200">
+                            <i class="fas fa-book-reader text-4xl text-blue_secondary mb-4"></i>
+                            <h4 class="font-bold text-lg mb-2">Perpustakaan</h4>
+                            <p class="text-sm text-gray-600">Koleksi buku lengkap untuk menunjang literasi siswa.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm text-center border border-gray-200">
+                            <i class="fas fa-desktop text-4xl text-blue_secondary mb-4"></i>
+                            <h4 class="font-bold text-lg mb-2">Lab Komputer</h4>
+                            <p class="text-sm text-gray-600">Fasilitas praktek dengan komputer yang memadai.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm text-center border border-gray-200">
+                            <i class="fas fa-mosque text-4xl text-blue_secondary mb-4"></i>
+                            <h4 class="font-bold text-lg mb-2">Mushola</h4>
+                            <p class="text-sm text-gray-600">Tempat ibadah yang nyaman untuk kegiatan keagamaan.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm text-center border border-gray-200">
+                            <i class="fas fa-futbol text-4xl text-blue_secondary mb-4"></i>
+                            <h4 class="font-bold text-lg mb-2">Lapangan Olahraga</h4>
+                            <p class="text-sm text-gray-600">Area luas untuk senam dan kegiatan olahraga.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mading & Kegiatan -->
+            <section id="mading" class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Mading -->
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue_secondary inline-block pb-2">Mading Pengumuman</h2>
+                            <div class="space-y-4">
+                                <div class="bg-blue-50 border-l-4 border-blue_secondary p-4 rounded-r">
+                                    <h4 class="font-bold text-gray-800">Jadwal Ujian Akhir Semester</h4>
+                                    <p class="text-sm text-gray-600 mt-1">UAS akan dilaksanakan mulai tanggal 5 Desember. Harap siswa mempersiapkan diri.</p>
+                                    <span class="text-xs text-gray-500 mt-2 block">Diposting: 10 Nov 2024</span>
+                                </div>
+                                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r">
+                                    <h4 class="font-bold text-gray-800">Prestasi Cerdas Cermat</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Selamat kepada perwakilan kelas 6 yang meraih juara 1 lomba cerdas cermat tingkat kota.</p>
+                                    <span class="text-xs text-gray-500 mt-2 block">Diposting: 05 Nov 2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kegiatan -->
+                        <div id="kegiatan">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue_secondary inline-block pb-2">Galeri Kegiatan</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/1e3a8a/ffffff?text=Upacara" alt="Upacara" class="rounded shadow-sm">
+                                <img src="https://placehold.co/400x300/2563eb/ffffff?text=Pramuka" alt="Pramuka" class="rounded shadow-sm">
+                                <img src="https://placehold.co/400x300/facc15/000000?text=Olahraga" alt="Olahraga" class="rounded shadow-sm">
+                                <img src="https://placehold.co/400x300/10b981/ffffff?text=Kesenian" alt="Kesenian" class="rounded shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <footer class="bg-gray-800 text-white py-6 text-center">
+                <p>&copy; 2024 SDN 39 Pontianak Utara. Hak Cipta Dilindungi.</p>
+            </footer>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW: LOGIN -->
+        <!-- ========================================== -->
+        <div id="view-login" class="hidden min-h-[80vh] flex items-center justify-center p-4 bg-gray-100">
+            <div class="bg-white p-8 rounded shadow-lg w-full max-w-md border-t-4 border-blue_secondary">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Login SIAKAD</h2>
+                    <p class="text-gray-500 text-sm">Sistem Informasi Akademik Terpadu</p>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Login Sebagai</label>
+                        <select id="login-role" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue_secondary">
+                            <option value="siswa">Siswa</option>
+                            <option value="guru">Guru</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Username / NIS / NIP</label>
+                        <input type="text" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue_secondary" placeholder="Masukkan ID">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                        <input type="password" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue_secondary" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-blue_secondary text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition">
+                        Masuk Sistem
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <button onclick="navigate('public')" class="text-sm text-blue_secondary hover:underline">Kembali ke Beranda</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW: DASHBOARD ADMIN -->
+        <!-- ========================================== -->
+        <div id="view-admin" class="hidden p-6 max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Administrator</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-blue-50 p-4 border border-blue-200 rounded shadow-sm">
+                    <h3 class="text-blue-800 font-bold">Total Siswa</h3>
+                    <p class="text-3xl font-extrabold text-blue_primary">450</p>
+                </div>
+                <div class="bg-green-50 p-4 border border-green-200 rounded shadow-sm">
+                    <h3 class="text-green-800 font-bold">Total Guru</h3>
+                    <p class="text-3xl font-extrabold text-green-700">32</p>
+                </div>
+                <div class="bg-yellow-50 p-4 border border-yellow-200 rounded shadow-sm">
+                    <h3 class="text-yellow-800 font-bold">Kelas Aktif</h3>
+                    <p class="text-3xl font-extrabold text-yellow-700">18</p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded shadow-sm p-6">
+                <h3 class="font-bold text-lg mb-4">Manajemen Sistem</h3>
+                <p class="text-gray-600 mb-4">Selamat datang di panel admin. Gunakan menu di bawah untuk mengelola data website dan pengguna.</p>
+                <div class="flex gap-2">
+                    <button class="bg-gray-200 px-4 py-2 rounded text-sm hover:bg-gray-300">Kelola Pengguna</button>
+                    <button class="bg-gray-200 px-4 py-2 rounded text-sm hover:bg-gray-300">Kelola Jadwal</button>
+                    <button class="bg-gray-200 px-4 py-2 rounded text-sm hover:bg-gray-300">Update Mading</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW: DASHBOARD GURU -->
+        <!-- ========================================== -->
+        <div id="view-guru" class="hidden max-w-7xl mx-auto p-4 md:p-6">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Sidebar Guru -->
+                <div class="w-full md:w-64 bg-white border border-gray-200 rounded shadow-sm p-4 flex-shrink-0 h-fit">
+                    <div class="text-center mb-6 pb-4 border-b border-gray-100">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-2 flex items-center justify-center text-blue_primary font-bold text-xl">B</div>
+                        <h3 class="font-bold text-gray-800">Bapak Budi</h3>
+                        <p class="text-xs text-gray-500">Guru Kelas 6A</p>
+                    </div>
+                    <nav class="space-y-1">
+                        <button onclick="switchTab('guru', 'absen-guru')" class="guru-tab-btn w-full text-left px-4 py-2 bg-blue-50 text-blue_secondary font-semibold rounded">Absen Kehadiran</button>
+                        <button onclick="switchTab('guru', 'presensi-siswa')" class="guru-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Presensi Siswa</button>
+                        <button onclick="switchTab('guru', 'pembelajaran')" class="guru-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Input Pembelajaran</button>
+                        <button onclick="switchTab('guru', 'tugas')" class="guru-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Input Tugas</button>
+                        <button onclick="switchTab('guru', 'ulangan')" class="guru-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Input Ulangan</button>
+                        <button onclick="switchTab('guru', 'nilai')" class="guru-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Input Nilai</button>
+                    </nav>
+                </div>
+
+                <!-- Konten Guru -->
+                <div class="flex-1 bg-white border border-gray-200 rounded shadow-sm p-6">
+                    
+                    <!-- Absen Kehadiran Guru -->
+                    <div id="guru-absen-guru" class="tab-content guru-tab-content active">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Absensi Kehadiran Guru</h2>
+                        <div class="bg-gray-50 p-6 rounded border border-gray-200 text-center max-w-sm mx-auto mt-10">
+                            <p class="text-sm text-gray-500 mb-2">Waktu Saat Ini</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6" id="jam-guru">07:00:00</h3>
+                            <button onclick="alert('Berhasil Check-in Kehadiran!')" class="w-full bg-green-500 text-white font-bold py-3 rounded shadow hover:bg-green-600">
+                                Check-In Hadir
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presensi Siswa (Google Form) -->
+                    <div id="guru-presensi-siswa" class="tab-content guru-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Input Presensi Kelas</h2>
+                        <p class="text-sm text-gray-600 mb-4">Silakan isi form absensi harian siswa di bawah ini.</p>
+                        <div class="bg-gray-100 h-96 flex items-center justify-center border border-gray-300 rounded">
+                            <div class="text-center">
+                                <i class="fab fa-google text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-500">[ Area Embed Google Form Absensi ]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Pembelajaran -->
+                    <div id="guru-pembelajaran" class="tab-content guru-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Upload Materi Pembelajaran</h2>
+                        <form onsubmit="event.preventDefault(); alert('Materi berhasil diunggah!'); this.reset();" class="space-y-4 max-w-lg">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Mata Pelajaran</label>
+                                <input type="text" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Judul Materi</label>
+                                <input type="text" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">File Materi (PDF/PPT/Doc)</label>
+                                <input type="file" class="w-full border rounded px-3 py-2 bg-gray-50" required>
+                            </div>
+                            <button type="submit" class="bg-blue_secondary text-white px-4 py-2 rounded font-bold">Upload Materi</button>
+                        </form>
+                    </div>
+
+                    <!-- Input Tugas -->
+                    <div id="guru-tugas" class="tab-content guru-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Input Tugas Siswa</h2>
+                        
+                        <!-- AI Assistant Box -->
+                        <div class="mb-4 bg-indigo-50 p-4 rounded border border-indigo-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <div>
+                                <h3 class="font-bold text-indigo-800 text-sm">Asisten AI Guru</h3>
+                                <p class="text-xs text-indigo-600">Ketik "Judul Tugas" lalu klik tombol untuk mengenerate soal otomatis.</p>
+                            </div>
+                            <button type="button" onclick="generateSoalAI()" class="bg-indigo-600 text-white px-3 py-2 rounded shadow hover:bg-indigo-700 transition text-sm font-bold flex items-center whitespace-nowrap">
+                                <i class="fas fa-magic mr-2"></i> Buat Soal
+                            </button>
+                        </div>
+                        
+                        <div id="tugas-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded mb-4 text-sm font-bold">Tugas berhasil diterbitkan ke siswa!</div>
+
+                        <form id="form-guru-tugas" class="space-y-4 max-w-lg">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Judul Tugas</label>
+                                <input type="text" id="tugas-judul" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Deskripsi / Soal</label>
+                                <textarea id="tugas-deskripsi" rows="5" class="w-full border rounded px-3 py-2" placeholder="Tuliskan soal secara manual atau gunakan Asisten AI di atas..." required></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Batas Waktu (Deadline)</label>
+                                <input type="date" id="tugas-deadline" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Lampiran Soal (Opsional)</label>
+                                <input type="file" id="tugas-file" class="w-full border rounded px-3 py-2 bg-gray-50">
+                            </div>
+                            <button type="submit" id="btn-submit-tugas" class="bg-yellow_accent text-blue_primary px-4 py-2 rounded font-bold hover:bg-yellow-300 transition">Terbitkan Tugas</button>
+                        </form>
+                    </div>
+
+                    <!-- Input Ulangan -->
+                    <div id="guru-ulangan" class="tab-content guru-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Input Ulangan</h2>
+                        <form onsubmit="event.preventDefault(); alert('Ulangan diterbitkan!'); this.reset();" class="space-y-4 max-w-lg">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Judul Ulangan</label>
+                                <input type="text" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Waktu Pelaksanaan</label>
+                                <input type="datetime-local" class="w-full border rounded px-3 py-2" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">File Soal Ulangan</label>
+                                <input type="file" class="w-full border rounded px-3 py-2 bg-gray-50" required>
+                            </div>
+                            <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded font-bold">Terbitkan Ulangan</button>
+                        </form>
+                    </div>
+
+                    <!-- Input Nilai -->
+                    <div id="guru-nilai" class="tab-content guru-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Input Nilai Siswa</h2>
+                        <div class="mb-4">
+                            <select class="border rounded px-3 py-2">
+                                <option>Pilih Tugas/Ulangan</option>
+                                <option>Tugas Matematika Bab 1</option>
+                                <option>Ulangan IPA</option>
+                            </select>
+                        </div>
+                        <table class="w-full border-collapse border border-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-200 p-2 text-left text-sm">Nama Siswa</th>
+                                    <th class="border border-gray-200 p-2 text-left text-sm">File Jawaban</th>
+                                    <th class="border border-gray-200 p-2 text-left text-sm w-32">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-200 p-2 text-sm">Siswa A</td>
+                                    <td class="border border-gray-200 p-2 text-sm"><a href="#" class="text-blue-500 underline">jawaban_A.pdf</a></td>
+                                    <td class="border border-gray-200 p-2"><input type="number" class="w-full border rounded px-2 py-1 text-sm" value="85"></td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 p-2 text-sm">Siswa B</td>
+                                    <td class="border border-gray-200 p-2 text-sm"><a href="#" class="text-blue-500 underline">tugas_B.jpg</a></td>
+                                    <td class="border border-gray-200 p-2"><input type="number" class="w-full border rounded px-2 py-1 text-sm" placeholder="0"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="mt-4 bg-blue_primary text-white px-4 py-2 rounded font-bold text-sm" onclick="alert('Nilai disimpan!')">Simpan Semua Nilai</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW: DASHBOARD SISWA -->
+        <!-- ========================================== -->
+        <div id="view-siswa" class="hidden max-w-7xl mx-auto p-4 md:p-6">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Sidebar Siswa -->
+                <div class="w-full md:w-64 bg-white border border-gray-200 rounded shadow-sm p-4 flex-shrink-0 h-fit">
+                    <div class="text-center mb-6 pb-4 border-b border-gray-100">
+                        <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-2 flex items-center justify-center text-green-600 font-bold text-xl">S</div>
+                        <h3 class="font-bold text-gray-800">Siswa Aktif</h3>
+                        <p class="text-xs text-gray-500">NISN: 00123456</p>
+                    </div>
+                    <nav class="space-y-1">
+                        <button onclick="switchTab('siswa', 'profil')" class="siswa-tab-btn w-full text-left px-4 py-2 bg-blue-50 text-blue_secondary font-semibold rounded">Profil Siswa</button>
+                        <button onclick="switchTab('siswa', 'jadwal')" class="siswa-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Jadwal & Kelas</button>
+                        <button onclick="switchTab('siswa', 'tugas')" class="siswa-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Tugas & Materi</button>
+                        <button onclick="switchTab('siswa', 'ulangan')" class="siswa-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Ulangan</button>
+                        <button onclick="switchTab('siswa', 'nilai')" class="siswa-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Penilaian (Rapor)</button>
+                        <button onclick="switchTab('siswa', 'absen')" class="siswa-tab-btn w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded">Jumlah Absensi</button>
+                    </nav>
+                </div>
+
+                <!-- Konten Siswa -->
+                <div class="flex-1 bg-white border border-gray-200 rounded shadow-sm p-6">
+                    
+                    <!-- Profil Siswa -->
+                    <div id="siswa-profil" class="tab-content siswa-tab-content active">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Profil Data Siswa</h2>
+                        <table class="w-full max-w-md text-sm">
+                            <tr class="border-b"><td class="py-2 font-semibold text-gray-600 w-1/3">Nama Lengkap</td><td class="py-2">Siswa Teladan</td></tr>
+                            <tr class="border-b"><td class="py-2 font-semibold text-gray-600">NIS/NISN</td><td class="py-2">1234 / 00123456</td></tr>
+                            <tr class="border-b"><td class="py-2 font-semibold text-gray-600">Kelas</td><td class="py-2">6A</td></tr>
+                            <tr class="border-b"><td class="py-2 font-semibold text-gray-600">Alamat</td><td class="py-2">Jl. Khatulistiwa, Pontianak</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Jadwal & Kelas Berlangsung -->
+                    <div id="siswa-jadwal" class="tab-content siswa-tab-content">
+                        <!-- Alert Kelas Berlangsung -->
+                        <div class="bg-blue_primary text-white p-4 rounded mb-6 flex justify-between items-center shadow-md">
+                            <div>
+                                <span class="bg-red-500 text-xs px-2 py-1 rounded font-bold mr-2">LIVE</span>
+                                <strong>Matematika</strong> - Sedang berlangsung
+                            </div>
+                            <button class="bg-yellow_accent text-blue_primary px-4 py-1 rounded text-sm font-bold shadow hover:bg-yellow-300" onclick="alert('Membuka materi/ruang virtual kelas...')">Masuk Kelas</button>
+                        </div>
+
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Jadwal Hari Ini</h2>
+                        <ul class="space-y-2">
+                            <li class="bg-gray-50 border p-3 rounded flex justify-between">
+                                <span class="font-bold text-gray-700">07:30 - 09:00</span>
+                                <span>Matematika (Bapak Budi)</span>
+                            </li>
+                            <li class="bg-gray-50 border p-3 rounded flex justify-between">
+                                <span class="font-bold text-gray-700">09:30 - 11:00</span>
+                                <span>Bahasa Indonesia (Ibu Siti)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tugas & Upload -->
+                    <div id="siswa-tugas" class="tab-content siswa-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Daftar Tugas</h2>
+                        <div id="container-daftar-tugas">
+                            <div class="border border-gray-200 p-8 rounded mb-4 text-center text-gray-500 bg-gray-50">
+                                <i class="fas fa-circle-notch fa-spin text-2xl mb-3 text-blue_secondary"></i>
+                                <p>Sedang menyinkronkan data tugas dengan Server Sekolah...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ulangan -->
+                    <div id="siswa-ulangan" class="tab-content siswa-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Jadwal Ulangan</h2>
+                        <div class="border border-gray-200 p-4 rounded mb-4">
+                            <h3 class="font-bold text-lg">Ulangan Harian IPA</h3>
+                            <p class="text-sm text-gray-500 mb-2">Jadwal: Besok, 08:00 WIB</p>
+                            <a href="#" class="text-blue-500 text-sm underline inline-block mb-4"><i class="fas fa-download"></i> Download Soal</a>
+                            <form onsubmit="event.preventDefault(); alert('Lembar jawaban ulangan terkirim!'); this.reset();">
+                                <label class="block text-xs font-bold mb-1">Upload Lembar Jawaban:</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="file" class="border p-1 rounded text-sm" required>
+                                    <button type="submit" class="bg-green-500 text-white px-3 py-1.5 rounded text-sm font-bold">Kirim Jawaban</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Penilaian -->
+                    <div id="siswa-nilai" class="tab-content siswa-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Hasil Penilaian Siswa</h2>
+                        <table class="w-full border-collapse border border-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-200 p-2 text-left text-sm">Mata Pelajaran</th>
+                                    <th class="border border-gray-200 p-2 text-left text-sm">Keterangan</th>
+                                    <th class="border border-gray-200 p-2 text-center text-sm">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-200 p-2 text-sm">Bahasa Indonesia</td>
+                                    <td class="border border-gray-200 p-2 text-sm">Tugas Mengarang</td>
+                                    <td class="border border-gray-200 p-2 text-center font-bold text-green-600">90</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 p-2 text-sm">Matematika</td>
+                                    <td class="border border-gray-200 p-2 text-sm">Ulangan Harian 1</td>
+                                    <td class="border border-gray-200 p-2 text-center font-bold text-yellow-600">75</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Rekap Absensi -->
+                    <div id="siswa-absen" class="tab-content siswa-tab-content">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2">Jumlah Absensi Semester Ini</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-green-50 border border-green-200 p-4 rounded text-center">
+                                <p class="text-sm text-green-800">Hadir</p>
+                                <h3 class="text-3xl font-bold text-green-600">45</h3>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 p-4 rounded text-center">
+                                <p class="text-sm text-blue-800">Sakit</p>
+                                <h3 class="text-3xl font-bold text-blue-600">2</h3>
+                            </div>
+                            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded text-center">
+                                <p class="text-sm text-yellow-800">Izin</p>
+                                <h3 class="text-3xl font-bold text-yellow-600">1</h3>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 p-4 rounded text-center">
+                                <p class="text-sm text-red-800">Alpa</p>
+                                <h3 class="text-3xl font-bold text-red-600">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating AI Chat Widget (Asisten Sekolah) -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="ai-chat-window" class="hidden w-80 sm:w-96 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden mb-4 transition-all duration-300">
+            <div class="bg-blue_primary text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold flex items-center"><i class="fas fa-robot mr-2 text-yellow_accent"></i> Asisten AI Sekolah</h3>
+                <button onclick="toggleAIChat()" class="hover:text-gray-200 focus:outline-none"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="ai-chat-messages" class="h-80 p-4 overflow-y-auto flex flex-col space-y-3 bg-gray-50 text-sm">
+                <div class="self-start bg-white border border-gray-200 p-3 rounded-lg rounded-tl-none max-w-[85%] shadow-sm">
+                    Halo! Saya Asisten AI SDN 39 Pontianak Utara. Ada yang bisa saya bantu terkait sekolah, pelajaran, atau jadwal?
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t border-gray-200 flex">
+                <input type="text" id="ai-chat-input" class="flex-1 border border-gray-300 rounded-l-lg px-3 py-2 focus:outline-none focus:border-blue_secondary" placeholder="Tanya sesuatu..." onkeypress="if(event.key === 'Enter') sendAIChat()">
+                <button onclick="sendAIChat()" class="bg-blue_secondary text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition focus:outline-none"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleAIChat()" class="bg-blue_primary text-white p-4 rounded-full shadow-2xl hover:bg-blue-800 transition transform hover:scale-105 border-2 border-white focus:outline-none">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // --- Integrasi Gemini API ---
+        // =========================================================================
+        // KONFIGURASI GOOGLE APPS SCRIPT (BACKEND SPREADSHEET)
+        // Ganti URL di bawah dengan "URL Aplikasi Web" hasil deploy Anda
+        // =========================================================================
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyiCVJex33YHAUTg4vj7dpARivp8fc6ZCsceNRFQaa1jcHLaVCNZzHGHrxsUR8nZAgpbg/exec'; 
+
+        // Fungsi Helper untuk mengubah File menjadi teks Base64 (Untuk Upload API)
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(',')[1]); // Ambil string base64
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Listener: Ketika guru men-submit tugas baru
+        document.addEventListener('DOMContentLoaded', () => {
+            const formTugas = document.getElementById('form-guru-tugas');
+            if(formTugas) {
+                formTugas.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    if(GAS_URL === 'https://script.google.com/macros/s/AKfycbyiCVJex33YHAUTg4vj7dpARivp8fc6ZCsceNRFQaa1jcHLaVCNZzHGHrxsUR8nZAgpbg/exec') {
+                        alert("Peringatan: Harap masukkan GAS_URL terlebih dahulu di dalam script index.html agar bisa menyimpan data.");
+                        return;
+                    }
+                    
+                    const btn = document.getElementById('btn-submit-tugas');
+                    const originalText = btn.innerText;
+                    btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan ke Server...`;
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+                    try {
+                        const fileInput = document.getElementById('tugas-file');
+                        let fileData = null;
+
+                        // 1. Jika guru melampirkan file, upload ke Google Drive via GAS terlebih dahulu
+                        if (fileInput.files.length > 0) {
+                            const file = fileInput.files[0];
+                            const base64Data = await getBase64(file);
+                            
+                            const uploadResponse = await fetch(GAS_URL, {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    action: 'upload_file',
+                                    fileName: 'Tugas_' + file.name,
+                                    mimeType: file.type,
+                                    fileBase64: base64Data
+                                })
+                            });
+                            const uploadResult = await uploadResponse.json();
+                            if (uploadResult.status === 'success') {
+                                fileData = uploadResult.data; 
+                            } else {
+                                throw new Error("Gagal mengunggah file ke Google Drive.");
+                            }
+                        }
+
+                        // 2. Simpan Data Teks & Link Drive ke Google Spreadsheet
+                        const payloadData = {
+                            action: 'insert_data',
+                            tableName: 'Data_Tugas',
+                            record: {
+                                timestamp: new Date().toISOString(), // Untuk sorting data terbaru
+                                judul_tugas: document.getElementById('tugas-judul').value,
+                                deskripsi: document.getElementById('tugas-deskripsi').value,
+                                deadline: document.getElementById('tugas-deadline').value,
+                                link_file: fileData ? fileData.fileUrl : "",
+                                pembuat: "Bapak Budi" // Simulasi identitas yang sedang login
+                            }
+                        };
+
+                        const insertResponse = await fetch(GAS_URL, {
+                            method: 'POST',
+                            body: JSON.stringify(payloadData)
+                        });
+                        const insertResult = await insertResponse.json();
+
+                        if (insertResult.status === 'success') {
+                            const successMsg = document.getElementById('tugas-success');
+                            successMsg.classList.remove('hidden');
+                            this.reset(); // Bersihkan form
+                            setTimeout(() => { successMsg.classList.add('hidden'); }, 4000);
+                        } else {
+                            throw new Error("Gagal menyimpan row data ke Spreadsheet.");
+                        }
+
+                    } catch (error) {
+                        console.error("Fetch API Error:", error);
+                        alert("Terjadi kesalahan sistem: " + error.message);
+                    } finally {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                });
+            }
+        });
+
+        async function callGeminiAPI(prompt, systemInstruction = "") {
+            const apiKey = ""; // API Key otomatis disediakan oleh Canvas
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+            if (systemInstruction) {
+                payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+            }
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    return result.candidates[0].content.parts[0].text;
+                }
+                return "Maaf, sistem AI sedang mengalami gangguan struktur balasan.";
+            } catch (error) {
+                console.error("AI Error:", error);
+                return "Terjadi kesalahan koneksi saat menghubungi Asisten AI.";
+            }
+        }
+
+        // --- Chat Widget Logic ---
+        function toggleAIChat() {
+            const chatWindow = document.getElementById('ai-chat-window');
+            chatWindow.classList.toggle('hidden');
+        }
+
+        async function sendAIChat() {
+            const inputEl = document.getElementById('ai-chat-input');
+            const message = inputEl.value.trim();
+            if(!message) return;
+
+            const chatMessages = document.getElementById('ai-chat-messages');
+
+            // Tambahkan pesan user
+            chatMessages.innerHTML += `
+                <div class="self-end bg-blue_secondary text-white p-3 rounded-lg rounded-tr-none max-w-[85%] shadow-sm">
+                    ${message}
+                </div>
+            `;
+            inputEl.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Tambahkan indikator loading
+            const loadingId = 'loading-' + Date.now();
+            chatMessages.innerHTML += `
+                <div id="${loadingId}" class="self-start bg-white border border-gray-200 p-3 rounded-lg rounded-tl-none max-w-[85%] shadow-sm text-gray-400 italic flex items-center">
+                    <i class="fas fa-circle-notch fa-spin mr-2"></i> AI sedang mengetik...
+                </div>
+            `;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Panggil API
+            const systemPrompt = "Anda adalah Asisten AI interaktif untuk website sekolah dasar (SDN 39 Pontianak Utara). Jawablah pertanyaan dengan sopan, ramah, ringkas, dan mendidik. Jelaskan konsep dengan sederhana jika ditanya tentang pelajaran sekolah dasar.";
+            const responseText = await callGeminiAPI(message, systemPrompt);
+
+            // Hapus loading dan tampilkan jawaban AI
+            const loadingEl = document.getElementById(loadingId);
+            if(loadingEl) loadingEl.remove();
+            
+            // Konversi newline menjadi <br> dan blok tebal markdown sederhana
+            const formattedResponse = responseText
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\*(.*?)\*/g, '<i>$1</i>');
+
+            chatMessages.innerHTML += `
+                <div class="self-start bg-white border border-gray-200 p-3 rounded-lg rounded-tl-none max-w-[85%] shadow-sm">
+                    ${formattedResponse}
+                </div>
+            `;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // --- Guru AI Soal Generator Logic ---
+        async function generateSoalAI() {
+            const judul = document.getElementById('tugas-judul').value;
+            const textarea = document.getElementById('tugas-deskripsi');
+            
+            if (!judul) {
+                textarea.value = "⚠️ Peringatan: Silakan ketik 'Judul Tugas' terlebih dahulu agar AI mengetahui topik soal yang ingin dibuat.";
+                textarea.classList.add('text-red-500');
+                setTimeout(() => {
+                    textarea.value = "";
+                    textarea.classList.remove('text-red-500');
+                }, 3500);
+                return;
+            }
+            
+            textarea.value = "AI sedang menyusun soal yang menarik... Mohon tunggu sebentar.";
+            textarea.classList.add('bg-gray-100', 'text-gray-500');
+            textarea.classList.remove('text-red-500');
+
+            const prompt = `Buatkan 3 pertanyaan uraian (essay) untuk siswa Sekolah Dasar dengan topik: "${judul}". Buatlah pertanyaannya menarik, mudah dipahami anak-anak, dan merangsang pola pikir kritis (HOTS). Format langsung 1, 2, 3 tanpa kata pengantar tambahan.`;
+            const systemPrompt = "Anda adalah guru SD profesional yang ahli menyusun instrumen penilaian pendidikan berbasis kurikulum merdeka.";
+            
+            const responseText = await callGeminiAPI(prompt, systemPrompt);
+            
+            textarea.value = responseText;
+            textarea.classList.remove('bg-gray-100', 'text-gray-500');
+        }
+
+        // --- Navigasi Halaman Utama ---
+        function navigate(viewName) {
+            document.getElementById('view-public').classList.add('hidden');
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+            document.getElementById('view-guru').classList.add('hidden');
+            document.getElementById('view-siswa').classList.add('hidden');
+
+            const navLinks = document.getElementById('nav-links');
+            const navActions = document.getElementById('nav-actions');
+            const navUser = document.getElementById('nav-user');
+
+            if(viewName === 'public') {
+                document.getElementById('view-public').classList.remove('hidden');
+                navLinks.classList.remove('hidden');
+                navActions.classList.remove('hidden');
+                navUser.classList.add('hidden');
+                navUser.classList.remove('flex');
+            } else if (viewName === 'login') {
+                document.getElementById('view-login').classList.remove('hidden');
+                navLinks.classList.add('hidden');
+            } else {
+                document.getElementById('view-' + viewName).classList.remove('hidden');
+                navLinks.classList.add('hidden');
+                navActions.classList.add('hidden');
+                navUser.classList.remove('hidden');
+                navUser.classList.add('flex');
+                
+                // Set nama user sementara
+                let greeting = 'Halo, User';
+                if(viewName === 'siswa') greeting = 'Siswa Aktif';
+                if(viewName === 'guru') greeting = 'Bapak Budi';
+                if(viewName === 'admin') greeting = 'Administrator';
+                document.getElementById('user-greeting').innerText = greeting;
+                
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // --- Simulasi Login ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const role = document.getElementById('login-role').value;
+            alert(`Login berhasil sebagai ${role.toUpperCase()}`);
+            navigate(role);
+        }
+
+        function logout() {
+            alert('Anda telah keluar dari sistem.');
+            navigate('public');
+        }
+
+        // --- Navigasi Tab Dasbor (Guru & Siswa) ---
+        function switchTab(role, tabId) {
+            // Sembunyikan semua konten tab
+            const contents = document.querySelectorAll(`.${role}-tab-content`);
+            contents.forEach(c => c.classList.remove('active'));
+            
+            // Reset gaya tombol
+            const buttons = document.querySelectorAll(`.${role}-tab-btn`);
+            buttons.forEach(b => {
+                b.classList.remove('bg-blue-50', 'text-blue_secondary');
+                b.classList.add('text-gray-600');
+            });
+
+            // Tampilkan tab yang dipilih
+            document.getElementById(`${role}-${tabId}`).classList.add('active');
+            
+            // Tandai tombol yang aktif
+            const activeBtn = Array.from(buttons).find(b => b.getAttribute('onclick').includes(`'${tabId}'`));
+            if(activeBtn) {
+                activeBtn.classList.remove('text-gray-600');
+                activeBtn.classList.add('bg-blue-50', 'text-blue_secondary');
+            }
+
+            // Jika yang dibuka adalah menu "Tugas & Materi" oleh Siswa, tarik data dari Spreadsheet
+            if (role === 'siswa' && tabId === 'tugas') {
+                muatDaftarTugasSiswa();
+            }
+        }
+
+        async function muatDaftarTugasSiswa() {
+            const container = document.getElementById('container-daftar-tugas');
+            if(!container) return;
+            
+            if(GAS_URL === 'https://script.google.com/macros/s/AKfycbyiCVJex33YHAUTg4vj7dpARivp8fc6ZCsceNRFQaa1jcHLaVCNZzHGHrxsUR8nZAgpbg/exec') {
+                container.innerHTML = `<div class="p-4 bg-yellow-50 text-yellow-800 border border-yellow-200 rounded text-sm"><i class="fas fa-exclamation-triangle mr-2"></i>Integrasi API Backend belum dikonfigurasi. Harap isi <b>GAS_URL</b> di source code terlebih dahulu.</div>`;
+                return;
+            }
+
+            try {
+                container.innerHTML = `<div class="p-8 text-center text-gray-500"><i class="fas fa-circle-notch fa-spin text-2xl text-blue_secondary mb-3"></i><p>Sedang mengambil data terbaru...</p></div>`;
+                
+                // Ambil data (GET API)
+                const response = await fetch(`${GAS_URL}?action=get_data&table=Data_Tugas`);
+                const result = await response.json();
+
+                if (result.status === 'success' && result.data.length > 0) {
+                    container.innerHTML = ''; // Hapus loader
+                    
+                    // Render data tugas dari urutan terbaru (dibalik)
+                    result.data.reverse().forEach(tugas => {
+                        let linkLampiran = '';
+                        if(tugas.link_file && tugas.link_file !== "") {
+                            linkLampiran = `<a href="${tugas.link_file}" target="_blank" class="bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-indigo-100 transition inline-flex items-center mb-3"><i class="fas fa-download mr-1.5"></i> Lampiran Materi Guru</a><br>`;
+                        }
+
+                        // Mengubah baris baru (\n) menjadi <br> HTML
+                        const formatDeskripsi = (tugas.deskripsi || "").replace(/\n/g, '<br>');
+
+                        container.innerHTML += `
+                            <div class="border border-gray-200 p-5 rounded-lg mb-4 shadow-sm bg-white hover:shadow-md transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-lg text-blue_primary">${tugas.judul_tugas}</h3>
+                                    <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">Tenggat: ${tugas.deadline}</span>
+                                </div>
+                                <p class="text-xs text-gray-400 mb-3"><i class="fas fa-user-circle mr-1"></i> Oleh: ${tugas.pembuat}</p>
+                                <p class="text-gray-700 text-sm mb-4 leading-relaxed">${formatDeskripsi}</p>
+                                ${linkLampiran}
+                                
+                                <div class="mt-4 pt-4 border-t border-gray-100 bg-gray-50 -mx-5 -mb-5 p-4 rounded-b-lg flex flex-col sm:flex-row sm:items-center gap-3">
+                                    <label class="text-xs font-bold text-gray-600 sm:w-1/4">Kumpulkan Tugas:</label>
+                                    <input type="file" class="border border-gray-300 p-1.5 rounded text-sm bg-white flex-1 focus:outline-none focus:border-blue_secondary" required>
+                                    <button type="button" onclick="alert('Sinkronisasi File Siswa: Berhasil dikirim ke Google Drive dan direkam di Spreadsheet!');" class="bg-blue_secondary text-white px-5 py-2 rounded text-sm font-bold shadow hover:bg-blue-700 transition">Kumpulkan</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    container.innerHTML = `<div class="p-6 bg-gray-50 text-gray-500 border border-gray-200 rounded-lg text-center"><i class="fas fa-inbox text-3xl mb-2 opacity-50"></i><br>Hore! Belum ada tugas yang diterbitkan guru.</div>`;
+                }
+            } catch (error) {
+                console.error("Fetch API Error:", error);
+                container.innerHTML = `<div class="p-4 bg-red-50 text-red-600 border border-red-200 rounded-lg text-sm"><i class="fas fa-plug mr-2"></i>Gagal terhubung ke database. Periksa koneksi internet atau verifikasi URL script Anda.</div>`;
+            }
+        }
+
+        // Update jam real-time untuk absen guru
+        setInterval(() => {
+            const timeEl = document.getElementById('jam-guru');
+            if(timeEl) {
+                const now = new Date();
+                timeEl.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
